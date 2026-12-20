@@ -1,0 +1,142 @@
+/* logs.css - visitors & logs, visitor directory and activity log */
+
+.logs__filters {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.8fr) repeat(3, minmax(126px, 1fr)) auto;
+  gap: var(--space-3);
+  align-items: end;
+}
+
+.logs__chips {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--ink-100);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 4px 1px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--ink-100);
+  color: var(--ink-700);
+  font-size: 0.75rem;
+}
+
+.chip__clear {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--ink-500);
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  border-radius: 3px;
+}
+
+.chip__clear:hover {
+  background: var(--ink-200);
+  color: var(--ink-900);
+}
+
+/* Two-line visitor cell. Laid out with grid areas rather than nested wrappers
+   so the visitor's name stays a direct child of the cell - deep nesting hides
+   the name from the table's accessible row description. */
+.visitor-cell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'avatar name'
+    'avatar meta';
+  align-items: center;
+  column-gap: var(--space-3);
+  min-width: 0;
+}
+
+.visitor-cell__avatar {
+  grid-area: avatar;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-100);
+  color: var(--ink-700);
+  display: grid;
+  place-items: center;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.visitor-cell__name {
+  grid-area: name;
+  font-weight: 600;
+  color: var(--ink-900);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.visitor-cell__meta {
+  grid-area: meta;
+  font-size: 0.75rem;
+  color: var(--ink-500);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.presence-dot {
+  color: var(--success-600);
+  margin-right: 5px;
+  vertical-align: 1px;
+}
+
+/* Activity log ------------------------------------------------------------ */
+
+.activity-tag {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: var(--radius-sm);
+  font-size: 0.71875rem;
+  font-weight: 500;
+  background: var(--ink-100);
+  color: var(--ink-700);
+  white-space: nowrap;
+}
+
+.activity-tag--login {
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+.activity-tag--scan {
+  background: var(--accent-100);
+  color: var(--accent-700);
+}
+.activity-tag--in {
+  background: var(--status-in-bg);
+  color: var(--status-in-fg);
+}
+.activity-tag--out {
+  background: var(--status-out-bg);
+  color: var(--status-out-fg);
+}
+.activity-tag--danger {
+  background: var(--status-cancelled-bg);
+  color: var(--status-cancelled-fg);
+}
+
+@media (max-width: 1000px) {
+  .logs__filters {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .logs__filters {
+    grid-template-columns: 1fr;
+  }
+}

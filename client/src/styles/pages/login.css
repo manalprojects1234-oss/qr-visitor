@@ -1,0 +1,146 @@
+/* login.css - staff authentication */
+
+.login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--canvas);
+}
+
+.login__topbar {
+  height: 52px;
+  border-bottom: var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-5);
+  gap: var(--space-3);
+}
+
+.login__topbar-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-800);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.login__topbar-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.login__main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6) var(--space-4);
+}
+
+.login__card {
+  width: min(392px, 100%);
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.login__card-body {
+  padding: var(--space-5);
+}
+
+.login__title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.login__subtitle {
+  color: var(--ink-500);
+  font-size: 0.8125rem;
+  margin-bottom: var(--space-5);
+}
+
+.login__password-wrap {
+  position: relative;
+}
+
+.login__reveal {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  border: none;
+  background: none;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  color: var(--ink-500);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.login__reveal:hover {
+  background: var(--ink-100);
+  color: var(--ink-800);
+}
+
+/* Demo accounts ---------------------------------------------------------- */
+
+.login__demo {
+  border-top: var(--border);
+  background: var(--ink-50);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+}
+
+.login__demo-title {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+  margin-bottom: var(--space-2);
+}
+
+.login__demo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 5px 0;
+}
+
+.login__demo-row + .login__demo-row {
+  border-top: 1px solid var(--ink-200);
+}
+
+.login__demo-label {
+  font-size: 0.78125rem;
+  font-weight: 500;
+}
+
+.login__demo-creds {
+  font-size: 0.6875rem;
+  color: var(--ink-500);
+}
+
+.login__foot {
+  margin-top: var(--space-4);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: 0.75rem;
+  color: var(--ink-400);
+  width: min(392px, 100%);
+}
+
+@media (max-width: 480px) {
+  .login__topbar {
+    padding: 0 var(--space-4);
+  }
+
+  .login__card-body {
+    padding: var(--space-4);
+  }
+}

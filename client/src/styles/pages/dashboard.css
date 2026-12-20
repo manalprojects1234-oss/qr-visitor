@@ -1,0 +1,122 @@
+/* dashboard.css - administrator overview and reporting */
+
+.dashboard__charts {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: var(--space-3);
+}
+
+.dashboard__lower {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.chart-frame {
+  width: 100%;
+  height: 244px;
+}
+
+.chart-frame--short {
+  height: 212px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--ink-100);
+}
+
+.legend__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--ink-500);
+}
+
+.legend__swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex: 0 0 9px;
+}
+
+.legend__count {
+  color: var(--ink-800);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Organization ranking --------------------------------------------------- */
+
+.org-row {
+  display: grid;
+  grid-template-columns: 1fr 92px 34px;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 7px 0;
+  font-size: 0.8125rem;
+}
+
+.org-row + .org-row {
+  border-top: 1px solid var(--ink-100);
+}
+
+.org-row__track {
+  height: 5px;
+  border-radius: 2px;
+  background: var(--ink-100);
+  overflow: hidden;
+}
+
+.org-row__fill {
+  height: 100%;
+  background: var(--brand-500);
+}
+
+.org-row__count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+/* Recharts overrides ------------------------------------------------------ */
+
+.recharts-cartesian-axis-tick text {
+  font-size: 10.5px;
+  fill: var(--ink-400);
+}
+
+.chart-tooltip {
+  background: var(--ink-900);
+  border-radius: var(--radius-sm);
+  padding: 6px 9px;
+  font-size: 0.75rem;
+  color: #eef1f4;
+  box-shadow: var(--shadow-md);
+}
+
+.chart-tooltip__label {
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: #fff;
+}
+
+.chart-tooltip__row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1080px) {
+  .dashboard__charts,
+  .dashboard__lower {
+    grid-template-columns: 1fr;
+  }
+}

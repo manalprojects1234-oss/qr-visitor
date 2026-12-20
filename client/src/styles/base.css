@@ -1,0 +1,293 @@
+/* ==========================================================================
+   base.css - design tokens, reset and typography
+   Shared foundation for every page of the QR Code Visitor Invitation Portal.
+   ========================================================================== */
+
+:root {
+  /* Brand -------------------------------------------------------------
+     One navy, used deliberately. Institutional rather than decorative:
+     this is a security tool that reception staff look at all day. */
+  --brand-900: #12283f;
+  --brand-800: #1a3a5c;
+  --brand-700: #234c74;
+  --brand-600: #2d5f8e;
+  --brand-500: #4a7fae;
+  --brand-100: #dde8f2;
+  --brand-50: #f2f7fb;
+
+  --accent-700: #0f6b62;
+  --accent-600: #14837a;
+  --accent-100: #dcefec;
+
+  /* Neutrals ----------------------------------------------------------- */
+  --ink-900: #16202c;
+  --ink-800: #2b3949;
+  --ink-700: #445366;
+  --ink-500: #6b7889;
+  --ink-400: #8d99a8;
+  --ink-300: #c3ccd6;
+  --ink-250: #d7dee6;
+  --ink-200: #e4e9ee;
+  --ink-100: #f0f3f6;
+  --ink-50: #f7f9fa;
+  --surface: #ffffff;
+  --canvas: #f5f7f9;
+
+  /* Status - muted, not candy ------------------------------------------ */
+  --status-pending-bg: #fdf3dd;
+  --status-pending-fg: #86620d;
+  --status-pending-dot: #b8860f;
+  --status-in-bg: #dcefe2;
+  --status-in-fg: #1f6136;
+  --status-in-dot: #2c7a46;
+  --status-out-bg: #dfe8f3;
+  --status-out-fg: #2a4d75;
+  --status-out-dot: #3b6a9c;
+  --status-cancelled-bg: #f8e0de;
+  --status-cancelled-fg: #8c2f28;
+  --status-cancelled-dot: #b03a31;
+  --status-expired-bg: #e8ebee;
+  --status-expired-fg: #58657a;
+  --status-expired-dot: #7c899b;
+
+  --danger-700: #98332b;
+  --danger-600: #b03a31;
+  --danger-100: #f8e0de;
+  --danger-50: #fdf3f2;
+  --success-600: #2c7a46;
+  --warning-600: #b8860f;
+
+  /* Shape & depth -------------------------------------------------------
+     Small radii and hairline borders. Depth comes from 1px rules, not
+     from stacked drop shadows. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+
+  --border: 1px solid var(--ink-200);
+  --border-strong: 1px solid var(--ink-250);
+
+  --shadow-xs: 0 1px 1px rgba(22, 32, 44, 0.04);
+  --shadow-sm: 0 1px 3px rgba(22, 32, 44, 0.08);
+  --shadow-md: 0 4px 12px rgba(22, 32, 44, 0.1);
+  --shadow-lg: 0 12px 32px rgba(22, 32, 44, 0.16);
+
+  /* Rhythm ------------------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 22px;
+  --space-6: 30px;
+  --space-7: 44px;
+
+  --sidebar-width: 232px;
+  --topbar-height: 54px;
+
+  --font-sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Cascadia Mono', 'SF Mono', 'Consolas', 'Courier New', monospace;
+}
+
+/* Reset -------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-900);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+figure {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--brand-700);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+svg,
+canvas {
+  max-width: 100%;
+  display: block;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+code,
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+/* Numbers in tables and statistics must line up in columns. */
+.tabular,
+.table td,
+.stat__value {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Accessibility ------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--brand-600);
+  outline-offset: 1px;
+  border-radius: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--brand-800);
+  color: #fff;
+  border-radius: 0 0 var(--radius-sm) 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Text helpers -------------------------------------------------------- */
+
+.text-muted {
+  color: var(--ink-500);
+}
+
+.text-small {
+  font-size: 0.8125rem;
+}
+
+.text-tiny {
+  font-size: 0.75rem;
+}
+
+.text-strong {
+  font-weight: 600;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.stack--tight {
+  gap: var(--space-3);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.row--between {
+  justify-content: space-between;
+}
+
+.row--wrap {
+  flex-wrap: wrap;
+}
+
+.spacer {
+  flex: 1;
+}
